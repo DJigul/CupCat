@@ -11,7 +11,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 
-///Сохраняет переменные ЛЮБЫМИ СПОСОБАМИ
+//Сохраняет переменные ЛЮБЫМИ СПОСОБАМИ
 public class Info {
     public static SharedPreferences prefs;
 
@@ -37,6 +37,7 @@ public class Info {
     public static final byte explosion_puddle_speed = 7;
     public static final int bar_max_caffeine = 3000;
     public static int mainColor = android.graphics.Color.argb(255, 240, 197, 155);//бежевый цвет - цвет кофе и цвет игры (использовался на коте тк ограниченная палитра)
+    public static byte menuBackgroundCooldown = 11;
 
     //сохранения в файл
 
@@ -89,6 +90,8 @@ public class Info {
         achievements.add(new Achievement("Catculator", "Score 6089 in 1 game",EventType.nothing,  1, true , ()->generalVar.score==6089));
     //
         achievements.add(new Achievement("Caffeine Overdose", "Reach 5000 caffeine", EventType.nothing,  1, true, () -> generalVar.caffeine >= 5000));
+    //
+        achievements.add(new Achievement("Stack Overflow", "Catch Java cup when you have >4000 caffeine", EventType.cup_catch, Cups.cups[5], 1, true, () -> generalVar.caffeine > 4000));
     //
         achievements.add(new Achievement("Tea Pervert", EventType.cup_catch, Cups.cups[4],   100, false));
     //

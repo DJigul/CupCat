@@ -1,5 +1,11 @@
 package com.example.capcat;
 
+/*
+*********************
+* САМЫЙ кривой класс*
+*********************
+* */
+
 
 import static android.view.MotionEvent.ACTION_MOVE;
 
@@ -9,6 +15,8 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.EditText;
@@ -29,19 +37,40 @@ public class Menu_Canvas extends View {
 
     protected boolean life_finger = false;
 
+    MenuBackgroundManager M_Background_Manager;
 
     //константы для отрисовки
     double middle_button_X;
 
+    private Handler menuHandler;
+    private Runnable menuLoop;
+
 //кнопки
     public ArrayList<MenuButton> buttons = new ArrayList<>();
+
+
     //---------------Запуск------------------------
     public Menu_Canvas(Context context) {//остальная часть запуска находиться в onSizeChanged
         super(context);
         Info.comicFont = Typeface.createFromAsset(getContext().getAssets(), "fonts/ComicRelief-Regular.ttf");
         brush.setTextSize(44);
         brush.setTypeface(Info.comicFont);
+        M_Background_Manager=new MenuBackgroundManager();
+
+        menuHandler = new Handler(Looper.getMainLooper());
+        menuLoop = new Runnable() {
+            @Override
+            public void run() {
+                invalidate();
+                menuHandler.postDelayed(this, 1000 / Info.fps);
+            }
+        };
+        menuHandler.post(menuLoop);
     }
+
+
+
+
     //--------------Отрисовка списка-----------------
     @Override
     protected void onDraw(Canvas canvas) {
@@ -54,6 +83,8 @@ public class Menu_Canvas extends View {
 
 
         buttons.clear();
+        //--=---Обновления списка кофе на фоне
+        M_Background_Manager.update(canvas);
 
 
         switch (state) {
@@ -77,6 +108,7 @@ public class Menu_Canvas extends View {
                 backButton();
             }
             case menu -> {
+                M_Background_Manager.addObj();
                 canvas.drawBitmap(Cash.logo, 0,0, brush);
                 buttons.add(new MenuButton(this, middle_button_X, Info.screen_height/2, "play",() -> {((MainActivity) getContext()).setGame();}));
                 buttons.add(new MenuButton(this, middle_button_X, Info.screen_height/2+150, "settings", () -> {state = States.settings;}));
@@ -148,6 +180,8 @@ public class Menu_Canvas extends View {
 
         }
 
+
+
     //==========Отрисовка кнопок============
         brush.setTextSize(44);
         for (MenuButton button : buttons) {
@@ -176,7 +210,6 @@ public class Menu_Canvas extends View {
                     if (scroll_now.getRect().contains((int) touchX, (int) touchY))scroll_now.writeScroll((int) touchY);
                 } else scroll_now.old_y = -1;
             }
-            invalidate();
         }
         return true;
     }

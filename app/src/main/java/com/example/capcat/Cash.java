@@ -26,7 +26,7 @@ public class Cash {//занимается тем что не даёт телеф
             logo,
             tea,
             java,
-            coin,
+            coffee_bean,
             angel_skin;
 
     //----------Забор картинки в кэш-------------
@@ -89,7 +89,7 @@ public class Cash {//занимается тем что не даёт телеф
         heart = Bitmap.createScaledBitmap(original_heart, 9*8, 8*8, false);
 
         Bitmap original_coin = BitmapFactory.decodeResource(res, R.drawable.coffee);
-        coin = Bitmap.createScaledBitmap(original_coin, 44, 44, false);
+        coffee_bean = Bitmap.createScaledBitmap(original_coin, 10*8, 10*8, false);
 
         Bitmap original_angel = BitmapFactory.decodeResource(res, R.drawable.angel_skin);
         angel_skin = Bitmap.createScaledBitmap(original_angel, 60*8, 39*8, false);
