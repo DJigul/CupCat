@@ -6,7 +6,7 @@ import android.graphics.BitmapFactory;
 
 public class Cash {//занимается тем что не даёт телефону превратиться в печку
 
-    static Bitmap
+    static Bitmap//тк это статика никакой более заумной идеи придумать не могу (иначе будут баги с not_found)
             heart,
             expresso,
             capuchino,
@@ -27,7 +27,10 @@ public class Cash {//занимается тем что не даёт телеф
             tea,
             java,
             coffee_bean,
-            angel_skin;
+            angel_skin,
+            wounded_skin,
+            kitty_skin,
+            spidercat_skin;
 
     //----------Забор картинки в кэш-------------
     public static void loadBitmap(Resources res) {
@@ -93,6 +96,15 @@ public class Cash {//занимается тем что не даёт телеф
 
         Bitmap original_angel = BitmapFactory.decodeResource(res, R.drawable.angel_skin);
         angel_skin = Bitmap.createScaledBitmap(original_angel, 60*8, 39*8, false);
+
+        Bitmap original_wounded = BitmapFactory.decodeResource(res, R.drawable.wounded_skin);
+        wounded_skin = Bitmap.createScaledBitmap(original_wounded, 64*8, 64*8, false);
+
+        Bitmap original_kit = BitmapFactory.decodeResource(res, R.drawable.kitty_skin);
+        kitty_skin = Bitmap.createScaledBitmap(original_kit, 64*8, 64*8, false);
+
+        Bitmap original_sc = BitmapFactory.decodeResource(res, R.drawable.spidercat_skin);
+        spidercat_skin = Bitmap.createScaledBitmap(original_sc, 64*8, 64*8, false);
 
     }
 }

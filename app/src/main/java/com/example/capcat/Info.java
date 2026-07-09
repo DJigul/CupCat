@@ -73,7 +73,7 @@ public class Info {
     //
         achievements.add(new Achievement("Beginner", EventType.cup_catch, null, 1000, false));
     //
-        achievements.add(new Achievement("Gravity exists!", "Pour your first cup",EventType.spawn_puddle,  1000, false));
+        achievements.add(new Achievement("Gravity exists!", "Pour your first cup",EventType.spawn_puddle,  1, false));
     //
         achievements.add(new Achievement("American Cat",  EventType.cup_catch, Cups.cups[3], 100, false));
     //
@@ -137,8 +137,10 @@ public class Info {
         }
     //-=-=--Добавление Скинов--=-=-
 
-        skins.add(new skinObj("angel", -13*8, 12*8, Cash.angel_skin));
-
+        skins.add(new skinObj("angel_skin", -13*8, 12*8, Cash.angel_skin));
+        skins.add(new skinObj("wounded_skin", -2*8, 0, Cash.wounded_skin));
+        skins.add(new skinObj("kitty_skin", -8*8, 10*8, Cash.kitty_skin));
+        skins.add(new skinObj("sc_skin", 0, -1*8, Cash.spidercat_skin));
         if(!string_skin.equals("null")){
             current_skin=find_skin(string_skin);
         }
@@ -181,13 +183,10 @@ public class Info {
         }
     }
     public static Runnable activatePromo(String type){
-        switch (type){
-            case "angel":
-                return ()->{
-                  write_skin(type);
-                };
-            default: return null;
+        if (type.endsWith("_skin")) {
+            return () -> write_skin(type);
         }
+        else return null;
     }
     //служебные
     private static void write_skin(String name){

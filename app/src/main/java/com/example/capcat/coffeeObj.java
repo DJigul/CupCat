@@ -22,7 +22,7 @@ public class coffeeObj {//так как я криво написал меню к
         canvas.rotate(angle, x+bitmap.getWidth()/2, y+bitmap.getHeight()/2);
         canvas.drawBitmap(bitmap, x,y, p);
         canvas.restore();
-        angle++;y-=3;
+        angle++;y-=6;
         if(transparency>0)transparency--;
         else  dead=true;
     }

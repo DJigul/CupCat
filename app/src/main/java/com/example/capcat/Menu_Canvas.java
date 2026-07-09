@@ -9,7 +9,7 @@ package com.example.capcat;
 
 import static android.view.MotionEvent.ACTION_MOVE;
 
-import android.app.AlertDialog;
+
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -19,8 +19,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.EditText;
-import android.widget.Toast;
 
 import java.util.ArrayList;
 
