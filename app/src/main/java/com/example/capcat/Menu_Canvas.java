@@ -170,10 +170,13 @@ public class Menu_Canvas extends View {
                 brush.setTextSize(72);
                 canvas.drawText("Information", getMiddleXText("Information"), 88, brush);
 
-                if(scroll_now==null)scroll_now = new ScrollPanel(0, 100, Info.screen_wight, Info.screen_height-300);
-                canvas.save();
-                canvas.clipRect(scroll_now.getRect());
                 int y = 200;
+
+                canvas.save();
+                int scroll_height = 1200;
+                if(scroll_now==null)scroll_now=new ScrollPanel(0, y-60, Info.screen_wight, scroll_height);
+                canvas.clipRect(scroll_now.getRect());
+
                 for (cupObj cup:Cups.cups){
                     canvas.drawBitmap(cup.cupBitmap, 10, y+scroll_now.offset, brush);
                     brush.setTextSize(60);
@@ -185,6 +188,14 @@ public class Menu_Canvas extends View {
                     canvas.drawText("Chance - " + cup.chance + "%", getMiddleXText("Chance - " + cup.chance + "%"), y+40+brush.getTextSize()*2+scroll_now.offset, brush);
                     y+=cup.cupBitmap.getHeight()+70;
                 }
+                brush.setTextSize(33);
+                brush.setColor(Color.GRAY);
+                for (String titre:Info.titres) {
+                    y += (int)brush.getTextSize()+10;
+                    canvas.drawText(titre, getMiddleXText(titre), y+ scroll_now.offset, brush);
+                }
+                y+=50;
+                this.scroll_now.max_scroll=y-scroll_height;
                 canvas.restore();
                 brush.setColor(Color.BLACK);
                 //кнопка назад

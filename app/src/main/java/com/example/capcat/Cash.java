@@ -37,7 +37,8 @@ public class Cash {//занимается тем что не даёт телеф
             pomni_skin,
             shrek_skin,
             dipper_skin,
-            cap_skin;
+            cap_skin,
+            rumi_skin;
 
     //----------Забор картинки в кэш-------------
     public static void loadBitmap(Resources res) {
@@ -134,5 +135,8 @@ public class Cash {//занимается тем что не даёт телеф
 
         Bitmap original_cap = BitmapFactory.decodeResource(res, R.drawable.cap_skin);
         cap_skin = Bitmap.createScaledBitmap(original_cap, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
+
+        Bitmap original_rumi = BitmapFactory.decodeResource(res, R.drawable.rumi_skin);
+        rumi_skin = Bitmap.createScaledBitmap(original_rumi, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
     }
 }

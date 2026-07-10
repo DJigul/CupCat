@@ -25,6 +25,13 @@ public class Info {
 
     //---------------ФИКСИРОВАНЫЕ ПЕРЕМЕННЫЕ----------------
 
+    public static final String[] titres =
+            {
+            "author - DJigul",
+            "painter - DJigul & HARXY",
+            "font: Comic Relief by J. Davis (SIL OFL)",
+            };
+
     public static int screen_wight = 720;
     public static int screen_height = 1600;
     public static final byte max_sounds_streams = 10;
@@ -117,7 +124,6 @@ public class Info {
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split("=");
                 if (parts.length == 2) {
-                    android.util.Log.d("d", parts[0] + " = " + parts[1]);
                     promo_codes.add(new Promo_Codes(parts[0], parts[1]));
                 }
             }
@@ -152,6 +158,7 @@ public class Info {
         skins.add(new skinObj("dipper_skin", 1*8, -4*8, Cash.dipper_skin));
         skins.add(new skinObj("pomni_skin", -8*8, -4*8, Cash.pomni_skin));
         skins.add(new skinObj("cap_skin", 8*8, -5*8, Cash.cap_skin));
+        skins.add(new skinObj("rumi_skin", 2*8, -3*8, Cash.rumi_skin));
         if(!string_skin.equals("null")){
             current_skin=find_skin(string_skin);
         }
