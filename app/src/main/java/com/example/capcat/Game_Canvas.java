@@ -49,6 +49,8 @@ public class Game_Canvas extends View { // <-- Вот! Наследуйся от
     @Override
     protected void onDraw(android.graphics.Canvas canvas) {
         super.onDraw(canvas);
+        canvas.save();
+        canvas.scale(Info.scale_x, Info.scale_y);
         canvas.drawColor(Info.mainColor);
         bar_draw.drawBar(canvas);//отрисовка кофеина (не случайно слоем ниже чашек)
         Hearts.drawHearts(canvas);
@@ -71,6 +73,7 @@ public class Game_Canvas extends View { // <-- Вот! Наследуйся от
                 canvas.restore();//восстанавливаем состояние
                 brush.setAlpha(255);//и прозраность тож
             }
+
         }
 
 //--------------Всё остальное-----------------
@@ -78,6 +81,7 @@ public class Game_Canvas extends View { // <-- Вот! Наследуйся от
         if(generalVar.death){
             draw_dead(canvas);
         }
+        canvas.restore();
     }
 
 //-----------Обработка нажатия и заключение в переменную---------------
@@ -86,8 +90,8 @@ public class Game_Canvas extends View { // <-- Вот! Наследуйся от
         // event.getAction() говорит, что произошло: палец коснулся, двигается, отпустил
         if (event.getAction() == MotionEvent.ACTION_DOWN || event.getAction()==ACTION_MOVE) {
             life_finger=true;
-            touchX = event.getX();
-            touchY = event.getY();
+            touchX = event.getX()/Info.scale_x;
+            touchY = event.getY()/Info.scale_y;
         }
         else if (life_finger){
             life_finger=false;

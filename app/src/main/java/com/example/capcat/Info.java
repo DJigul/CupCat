@@ -18,13 +18,15 @@ public class Info {
 
 //---------------НАЗНАЧАЕМЫЕ ПЕРЕМЕННЫЕ----------------
     public static Typeface comicFont;//шрифт
-    public static int screen_wight; //Получит из Game_Canvas
-    public static int screen_height;//Получит из Game_Canvas
-    public static boolean is_init=false;//меняется MenuCanvas - это ВАЖНО
+    public static float scale_x;//ему отдаст MainActivity
+    public static float scale_y;//ему отдаст MainActivity
 
 
 
     //---------------ФИКСИРОВАНЫЕ ПЕРЕМЕННЫЕ----------------
+
+    public static int screen_wight = 720;
+    public static int screen_height = 1600;
     public static final byte max_sounds_streams = 10;
     public static final byte fps = 44;
     public static final short start_cups_speed = 10;
@@ -49,7 +51,7 @@ public class Info {
     static String string_skin;
     public static String difficulty;
     protected static long best_score_easy, best_score_normal, best_score_hard;
-    public static boolean musicEnabled = true;
+    public static boolean musicEnabled, soundsEnabled = true;
 
 
 
@@ -132,15 +134,24 @@ public class Info {
         best_score_normal = prefs.getLong("best_normal", 0);
         best_score_hard = prefs.getLong("best_hard", 0);
         musicEnabled = prefs.getBoolean("music_enabling", true);
+        soundsEnabled = prefs.getBoolean("sounds_enabling", true);
         for (Achievement achievement:achievements){
             achievement.progress=prefs.getInt(achievement.name, 0);
         }
-    //-=-=--Добавление Скинов--=-=-
+//----------------------------------------------------------------
+                //-=-=--Добавление Скинов--=-=-
+//================================================================
 
         skins.add(new skinObj("angel_skin", -13*8, 12*8, Cash.angel_skin));
         skins.add(new skinObj("wounded_skin", -2*8, 0, Cash.wounded_skin));
         skins.add(new skinObj("kitty_skin", -8*8, 10*8, Cash.kitty_skin));
         skins.add(new skinObj("sc_skin", 0, -1*8, Cash.spidercat_skin));
+        skins.add(new skinObj("sans_skin", 1*8, 13*8, Cash.sans_skin));
+        skins.add(new skinObj("bakugo_skin", -6*8, -4*8, Cash.bakugo_skin));
+        skins.add(new skinObj("shrek_skin", 3*8, 13*8, Cash.shrek_skin));
+        skins.add(new skinObj("dipper_skin", 1*8, -4*8, Cash.dipper_skin));
+        skins.add(new skinObj("pomni_skin", -8*8, -4*8, Cash.pomni_skin));
+        skins.add(new skinObj("cap_skin", 8*8, -5*8, Cash.cap_skin));
         if(!string_skin.equals("null")){
             current_skin=find_skin(string_skin);
         }
@@ -158,6 +169,7 @@ public class Info {
                 .putLong("best_normal", best_score_normal)
                 .putLong("best_hard", best_score_hard)
                 .putBoolean("music_enabling", musicEnabled)
+                .putBoolean("sounds_enabling", soundsEnabled)
                 .putString("skin", string_skin)
                 .apply();
     }
@@ -200,4 +212,5 @@ public class Info {
         }
         return null;
     }
+
 }

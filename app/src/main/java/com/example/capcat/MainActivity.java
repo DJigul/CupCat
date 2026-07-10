@@ -16,6 +16,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        android.util.DisplayMetrics metrics = getResources().getDisplayMetrics();
+        Info.scale_x = (float) metrics.widthPixels / Info.screen_wight;
+        Info.scale_y = (float) metrics.heightPixels / Info.screen_height;
+        //Info.scale = Math.min(scaleX, scaleY);
+
         container = new FrameLayout(this);
         setContentView(container);
         menu = new Menu_Canvas(this);

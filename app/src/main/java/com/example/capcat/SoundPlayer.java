@@ -23,7 +23,7 @@ public class SoundPlayer {
     }
     public static void play(int sound){
         // параметры: soundID, leftVolume, rightVolume, priority, loop, speed
-        soundPool.play(sound, 1f, 1f, 1, 0, 1f);
+        if(Info.soundsEnabled)soundPool.play(sound, 1f, 1f, 1, 0, 1f);
     }
 
     public static void startPurring(){

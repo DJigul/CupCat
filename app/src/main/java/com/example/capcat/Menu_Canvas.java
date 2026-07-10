@@ -50,6 +50,14 @@ public class Menu_Canvas extends View {
     //---------------Запуск------------------------
     public Menu_Canvas(Context context) {//остальная часть запуска находиться в onSizeChanged
         super(context);
+        Cash.loadBitmap(getResources());//загрузка в кэш
+        Info.initSave(getContext());
+        MusicPlayer.init(getContext());
+        SoundPlayer.init(getContext());
+        Cups.initCups();//персональная загрузка чашек в кеш
+
+        middle_button_X = Info.screen_wight / 2 - Cash.menu_button.getWidth() / 2;
+
         Info.comicFont = Typeface.createFromAsset(getContext().getAssets(), "fonts/ComicRelief-Regular.ttf");
         brush.setTextSize(44);
         brush.setTypeface(Info.comicFont);
@@ -73,6 +81,10 @@ public class Menu_Canvas extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
+
+        canvas.save();
+        canvas.scale(Info.scale_x, Info.scale_y);
+
         canvas.drawColor(Info.mainColor);//чтобы не было чёрного экрана если блокировка
         if(blocked)return;
 
@@ -108,10 +120,11 @@ public class Menu_Canvas extends View {
             case menu -> {
                 M_Background_Manager.addObj();
                 canvas.drawBitmap(Cash.logo, 0,0, brush);
-                buttons.add(new MenuButton(this, middle_button_X, Info.screen_height/2, "play",() -> {((MainActivity) getContext()).setGame();}));
-                buttons.add(new MenuButton(this, middle_button_X, Info.screen_height/2+150, "settings", () -> {state = States.settings;}));
-                buttons.add(new MenuButton(this, middle_button_X, Info.screen_height/2+300, "info", () -> {state = States.info;}));
-                buttons.add(new MenuButton(this, middle_button_X, Info.screen_height/2+450, "achv", () -> state=States.achievements));
+                int but_y = Cash.logo.getHeight()+100;//лого рисуется на 0 поэтому мы просто отсупаем место он его высоты и всё
+                buttons.add(new MenuButton(this, middle_button_X, but_y, "play",() -> {((MainActivity) getContext()).setGame();}));
+                buttons.add(new MenuButton(this, middle_button_X, but_y+150, "settings", () -> {state = States.settings;}));
+                buttons.add(new MenuButton(this, middle_button_X, but_y+300, "info", () -> {state = States.info;}));
+                buttons.add(new MenuButton(this, middle_button_X, but_y+450, "achv", () -> state=States.achievements));
                 brush.setTextSize(33);
                 canvas.drawText("Game by DJigul; Best - " + Info.getBestScore() + " (" +Info.difficulty + ")", getMiddleXText("Game by DJigul; Best - " + Info.getBestScore() + " ("+Info.difficulty + ")"),Info.screen_height-44, brush);
             }
@@ -120,7 +133,7 @@ public class Menu_Canvas extends View {
                 canvas.drawText("Settings", getMiddleXText("Settings"), 88, brush);
                 brush.setTextSize(44);
 
-                int y = Info.screen_height/2 - 300;
+                int y = 300;
 
             //Сложность
                 drawSetting(y, canvas, "Difficulty", Info.difficulty.toString(), () -> {
@@ -142,9 +155,11 @@ public class Menu_Canvas extends View {
                     if (Info.musicEnabled) MusicPlayer.killMusic();
                     else MusicPlayer.resurrectMusic();
                 });
-
+            //Звуки
                 y += 200;
+                drawSetting(y, canvas, "Sounds", Info.soundsEnabled ? "On" : "Off", () -> Info.soundsEnabled=!Info.soundsEnabled);
             //Промокоды
+                y += 200;
                 drawSetting(y, canvas, "Promo Code", "Enter", () -> {
                     ((MainActivity) getContext()).showPromoDialog();
                 });
@@ -186,6 +201,7 @@ public class Menu_Canvas extends View {
             canvas.drawBitmap(button.bitmap, (float)button.x, (float)button.y, brush);
             canvas.drawText(button.buttonText, (float)button.x + (float)Cash.menu_button.getWidth()/2-brush.measureText(button.buttonText)/2, (float)(button.y) + (float)Cash.menu_button.getHeight()/2 + 11, brush);
         }
+        canvas.restore();
     }
     @Override
     public boolean onTouchEvent(MotionEvent event) {
@@ -194,8 +210,8 @@ public class Menu_Canvas extends View {
         life_finger=false;
         if (event.getAction() == MotionEvent.ACTION_DOWN || event.getAction()==ACTION_MOVE){
             if(event.getAction()==ACTION_MOVE)life_finger=true;
-            touchX = event.getX();
-            touchY = event.getY();
+            touchX = event.getX()/Info.scale_x;
+            touchY = event.getY()/Info.scale_y;
 
             for (MenuButton but:buttons){
                 if(but.getHitbox().contains((int)touchX, (int) touchY) && !life_finger){
@@ -210,22 +226,6 @@ public class Menu_Canvas extends View {
             }
         }
         return true;
-    }
-    @Override
-    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-        Info.screen_height = h;
-        Info.screen_wight = w;
-        //кэш
-        if(!Info.is_init) {
-            Cash.loadBitmap(getResources());//загрузка в кэш
-            Info.initSave(getContext());
-            MusicPlayer.init(getContext());
-            SoundPlayer.init(getContext());
-            Cups.initCups();//персональная загрузка чашек в кеш
-
-            middle_button_X = Info.screen_wight / 2 - Cash.menu_button.getWidth() / 2;
-            Info.is_init=true;//эти операции могут быть ТОЛЬКО один раз
-        }
     }
     protected void backButton(){
         brush.setTextSize(44);

@@ -11,7 +11,7 @@ public class coffeeObj {//так как я криво написал меню к
     Bitmap bitmap = Cash.coffee_bean;
     Paint p = new Paint();
     public coffeeObj(){
-        y=Info.screen_height;
+        y=Info.screen_height+50;
         x=(float)(Math.random()*Info.screen_wight);
         angle=(short)(Math.random()*360);
         transparency=255;
