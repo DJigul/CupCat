@@ -102,10 +102,12 @@ public class Game_Canvas extends View { // <-- Вот! Наследуйся от
                 generalVar.set_all();
                 run = new Runner(this);
                 run.start();
+                MusicPlayer.stopMusic();
                 return true;
             }
             if (toMenu.contains((int)touchX, (int)touchY)) {
                 ((MainActivity) getContext()).setMenu();
+                MusicPlayer.stopMusic();
                 return true;
             }
         }

@@ -6,6 +6,7 @@ import android.media.MediaPlayer;
 public class MusicPlayer {
 
     public static MediaPlayer menu_music;
+    public static MediaPlayer game_music;
     public static MediaPlayer dead_music;
 
 
@@ -13,6 +14,8 @@ public class MusicPlayer {
     public static void init(Context context){
         menu_music = MediaPlayer.create(context, R.raw.java);
         menu_music.setLooping(true);
+        game_music = MediaPlayer.create(context, R.raw.game_music);
+        game_music.setLooping(true);
         dead_music = MediaPlayer.create(context, R.raw.dead_melody);
         dead_music.setLooping(false);
     }
