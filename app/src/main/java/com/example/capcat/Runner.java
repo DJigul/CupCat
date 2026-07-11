@@ -64,7 +64,7 @@ public class Runner {
                 }
             }
 
-            if(MusicPlayer.isQuiet())MusicPlayer.setMusic(MusicPlayer.game_music);
+            if(MusicPlayer.isQuiet() && MusicPlayer.enabled())MusicPlayer.setMusic(MusicPlayer.game_music);
             if(tick%44==0)generalVar.time++;
 
             if (generalVar.lives <= 0) {//если кот "умирает" от чашки - ВАЖНО - на смерть от недостатка коффеина не работает
