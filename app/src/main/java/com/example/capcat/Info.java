@@ -98,11 +98,15 @@ public class Info {
 
         achievements.add(new Achievement("Catculator", "Score 6089 in 1 game",EventType.nothing,  1, true , ()->generalVar.score==6089));
     //
+        achievements.add(new Achievement("Miss", "Miss 20 cups with Sans skin", EventType.cup_missed,  null,20, false,  ()->Info.string_skin.equals("sans_skin")));
+        //
         achievements.add(new Achievement("Caffeine Overdose", "Reach 5000 caffeine", EventType.nothing,  1, true, () -> generalVar.caffeine >= 5000));
     //
         achievements.add(new Achievement("Stack Overflow", "Catch Java cup when you have >4000 caffeine", EventType.cup_catch, Cups.cups[5], 1, true, () -> generalVar.caffeine > 4000));
     //
         achievements.add(new Achievement("Tea Pervert", EventType.cup_catch, Cups.cups[4],   100, false));
+    //
+        achievements.add(new Achievement("<3", "Catch 4 cups of Java with S. Chara skin", EventType.cup_catch, Cups.cups[5],  4, false, () -> Info.string_skin.equals("storyshift_chara_skin")));
     //
         achievements.add(new Achievement("Express to madness", EventType.cup_catch, Cups.cups[0],  100000, false));
     //
@@ -159,6 +163,7 @@ public class Info {
         skins.add(new skinObj("pomni_skin", -8*8, -4*8, Cash.pomni_skin));
         skins.add(new skinObj("cap_skin", 8*8, -5*8, Cash.cap_skin));
         skins.add(new skinObj("rumi_skin", 2*8, -3*8, Cash.rumi_skin));
+        skins.add(new skinObj("storyshift_chara_skin", 0, -2*8, Cash.s_chara_skin));
         if(!string_skin.equals("null")){
             current_skin=find_skin(string_skin);
         }
@@ -205,7 +210,16 @@ public class Info {
         if (type.endsWith("_skin")) {
             return () -> write_skin(type);
         }
-        else return null;
+        return switch (type){
+            case  "set_skin_null" -> () ->  write_skin("null");
+            case "unlock_all" -> () -> {
+                for (Achievement achievement:achievements){
+                    achievement.progress=achievement.target_progress;
+                }
+                save();
+            };
+            default -> null;
+        };
     }
     //служебные
     private static void write_skin(String name){

@@ -9,6 +9,7 @@ public class Cash {//занимается тем что не даёт телеф
     static float image_multiplier = 8;
     static Bitmap//тк это статика никакой более заумной идеи придумать не могу (иначе будут баги с not_found)
             heart,
+            broken_heart,
             expresso,
             capuchino,
             americano,
@@ -38,7 +39,8 @@ public class Cash {//занимается тем что не даёт телеф
             shrek_skin,
             dipper_skin,
             cap_skin,
-            rumi_skin;
+            rumi_skin,
+            s_chara_skin;
 
     //----------Забор картинки в кэш-------------
     public static void loadBitmap(Resources res) {
@@ -99,6 +101,9 @@ public class Cash {//занимается тем что не даёт телеф
         Bitmap original_heart = BitmapFactory.decodeResource(res, R.drawable.heart);
         heart = Bitmap.createScaledBitmap(original_heart, (int)(9*image_multiplier), (int)(8*image_multiplier), false);
 
+        Bitmap original_br_heart = BitmapFactory.decodeResource(res, R.drawable.broken_heart);
+        broken_heart = Bitmap.createScaledBitmap(original_br_heart, (int)(11*image_multiplier), (int)(8*image_multiplier), false);
+
         Bitmap original_coin = BitmapFactory.decodeResource(res, R.drawable.coffee);
         coffee_bean = Bitmap.createScaledBitmap(original_coin, (int)(10*image_multiplier), (int)(10*image_multiplier), false);
 
@@ -138,5 +143,8 @@ public class Cash {//занимается тем что не даёт телеф
 
         Bitmap original_rumi = BitmapFactory.decodeResource(res, R.drawable.rumi_skin);
         rumi_skin = Bitmap.createScaledBitmap(original_rumi, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
+
+        Bitmap original_chara = BitmapFactory.decodeResource(res, R.drawable.storyshift_chara_skin);
+        s_chara_skin = Bitmap.createScaledBitmap(original_chara, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
     }
 }

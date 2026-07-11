@@ -1,6 +1,7 @@
 package com.example.capcat;
 
 import android.graphics.Bitmap;
+import android.graphics.Rect;
 
 //отвечает за расположение и состояния кота на экране
 public class Cat extends drawObj{
@@ -80,12 +81,21 @@ public Cat(Game_Canvas c) {
     }
 
     public android.graphics.Rect getMouthHitbox() {
-        return new android.graphics.Rect(
-                (int)x + 14 * 8,   // ← 14 пикселей * 8 = 112
-                (int)y + 9 * 8,    // ← 9 * 8 = 72
-                (int)x + 14 * 8 + 5 * 8,   // ширина 40
-                (int)y + 9 * 8 + 2 * 8     // высота 16
-        );
+        if(Info.difficulty.equals("Easy")){
+            return new Rect(
+                    (int)(x),
+                    (int)(y),
+                    (int)(x+bitmap.getWidth()-catTail),
+                    (int)(y+bitmap.getHeight())
+            );
+    }else {
+            return new android.graphics.Rect(
+                    (int) x + 14 * 8,   // ← 14 пикселей * 8 = 112
+                    (int) y + 9 * 8,    // ← 9 * 8 = 72
+                    (int) x + 14 * 8 + 5 * 8,   // ширина 40
+                    (int) y + 9 * 8 + 2 * 8     // высота 16
+            );
+        }
     }
     public android.graphics.Rect getLegsHitbox() {
         return new android.graphics.Rect(

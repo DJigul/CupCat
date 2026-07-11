@@ -10,6 +10,8 @@ package com.example.capcat;
 import static android.view.MotionEvent.ACTION_MOVE;
 
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -19,6 +21,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.MotionEvent;
 import android.view.View;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 
@@ -115,18 +118,18 @@ public class Menu_Canvas extends View {
                 }
                 scroll_now.max_scroll=number*230-scroll_height;
                 canvas.restore();
-                backButton();
+                backButton(canvas);
             }
             case menu -> {
                 M_Background_Manager.addObj();
                 canvas.drawBitmap(Cash.logo, 0,0, brush);
                 int but_y = Cash.logo.getHeight()+100;//лого рисуется на 0 поэтому мы просто отсупаем место он его высоты и всё
-                buttons.add(new MenuButton(this, middle_button_X, but_y, "play",() -> {((MainActivity) getContext()).setGame();}));
-                buttons.add(new MenuButton(this, middle_button_X, but_y+150, "settings", () -> {state = States.settings;}));
-                buttons.add(new MenuButton(this, middle_button_X, but_y+300, "info", () -> {state = States.info;}));
-                buttons.add(new MenuButton(this, middle_button_X, but_y+450, "achv", () -> state=States.achievements));
-                brush.setTextSize(33);
-                canvas.drawText("Game by DJigul; Best - " + Info.getBestScore() + " (" +Info.difficulty + ")", getMiddleXText("Game by DJigul; Best - " + Info.getBestScore() + " ("+Info.difficulty + ")"),Info.screen_height-44, brush);
+                drawButton(new MenuButton(this, middle_button_X, but_y, "play",() -> {((MainActivity) getContext()).setGame();}),canvas);
+                drawButton(new MenuButton(this, middle_button_X, but_y+150, "settings", () -> {state = States.settings;}),canvas);
+                drawButton(new MenuButton(this, middle_button_X, but_y+300, "info", () -> {state = States.info;}),canvas);
+                drawButton(new MenuButton(this, middle_button_X, but_y+450, "achv", () -> state=States.achievements),canvas);
+                brush.setTextSize(44);
+                canvas.drawText("Best - " + Info.getBestScore() + " (" +Info.difficulty + ")", getMiddleXText("Best - " + Info.getBestScore() + " ("+Info.difficulty + ")"),Info.screen_height-44, brush);
             }
             case settings -> {
                 brush.setTextSize(72);
@@ -134,9 +137,12 @@ public class Menu_Canvas extends View {
                 brush.setTextSize(44);
 
                 int y = 300;
-
+                int scroll_height = 1300;
+                canvas.save();
+                if(scroll_now==null)scroll_now=new ScrollPanel(0, y-50, Info.screen_wight, scroll_height);
+                canvas.clipRect(scroll_now.getRect());
             //Сложность
-                drawSetting(y, canvas, "Difficulty", Info.difficulty.toString(), () -> {
+                drawSetting(y+scroll_now.offset, canvas, "Difficulty", Info.difficulty.toString(), () -> {
                     Info.difficulty = Info.difficulty.equals("Normal") ? "Easy" :
                             Info.difficulty.equals("Easy") ? "Hard" : "Normal";
                     Info.save();
@@ -144,27 +150,45 @@ public class Menu_Canvas extends View {
 
             //Сброс
                 y += 200;
-                drawSetting(y, canvas, "Reset Game", "Reset", () -> {
+                drawSetting(y+scroll_now.offset, canvas, "Reset Game", "Reset", () -> {
                     Info.prefs.edit().clear().apply();
                     Info.initSave(((MainActivity) getContext()));
                     invalidate();
                 });
             //Музыка
                 y += 200;
-                drawSetting(y, canvas, "Music", Info.musicEnabled ? "On" : "Off", () -> {
+                drawSetting(y+scroll_now.offset, canvas, "Music", Info.musicEnabled ? "On" : "Off", () -> {
                     if (Info.musicEnabled) MusicPlayer.killMusic();
                     else MusicPlayer.resurrectMusic();
                 });
             //Звуки
                 y += 200;
-                drawSetting(y, canvas, "Sounds", Info.soundsEnabled ? "On" : "Off", () -> Info.soundsEnabled=!Info.soundsEnabled);
+                drawSetting(y+scroll_now.offset, canvas, "Sounds", Info.soundsEnabled ? "On" : "Off", () -> Info.soundsEnabled=!Info.soundsEnabled);
             //Промокоды
                 y += 200;
-                drawSetting(y, canvas, "Promo Code", "Enter", () -> {
+                drawSetting(y+scroll_now.offset, canvas, "Promo Code", "Enter", () -> {
                     ((MainActivity) getContext()).showPromoDialog();
                 });
+            //Гитхаб
+                y += 200;
+                drawSetting(y+scroll_now.offset, canvas, "GitHub", "Copy Link", () -> {
+                    ClipboardManager clipboard = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+                    ClipData clip = ClipData.newPlainText("GitHub", "https://github.com/DJigul/CupCat");
+                    clipboard.setPrimaryClip(clip);
+                    Toast.makeText(getContext(), "Link copied!", Toast.LENGTH_SHORT).show();
+                });
+            //Тгк
+                y += 200;
+                drawSetting(y+scroll_now.offset, canvas, "Telegram Channel", "Copy Link", () -> {
+                    ClipboardManager clipboard = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+                    ClipData clip = ClipData.newPlainText("Telegram", "https://t.me/salmony_lososnick");
+                    clipboard.setPrimaryClip(clip);
+                    Toast.makeText(getContext(), "Link copied!", Toast.LENGTH_SHORT).show();
+                });
 
-                backButton();
+                scroll_now.max_scroll=y+200-scroll_height;
+                canvas.restore();
+                backButton(canvas);
             }
             case info -> {
                 brush.setTextSize(72);
@@ -173,9 +197,19 @@ public class Menu_Canvas extends View {
                 int y = 200;
 
                 canvas.save();
-                int scroll_height = 1200;
+                int scroll_height = 1300;
                 if(scroll_now==null)scroll_now=new ScrollPanel(0, y-60, Info.screen_wight, scroll_height);
                 canvas.clipRect(scroll_now.getRect());
+                brush.setTextSize(33);
+                canvas.drawText("Skins are unlocked with a promo code", getMiddleXText("Skins are unlocked with a promo code"), y+scroll_now.offset, brush);
+                y+=(int)(brush.getTextSize());
+                brush.setTextSize(25);
+                canvas.drawText("Look for promo codes in the telegram channel", getMiddleXText("Look for promo codes in the telegram channel"), y+scroll_now.offset, brush);
+                y+=(int)(brush.getTextSize())*4;
+                brush.setTextSize(60);
+                canvas.drawText("List of Cups:", getMiddleXText("List of Cups:"), y+scroll_now.offset, brush);
+                y+=(int)(brush.getTextSize());
+
 
                 for (cupObj cup:Cups.cups){
                     canvas.drawBitmap(cup.cupBitmap, 10, y+scroll_now.offset, brush);
@@ -199,19 +233,14 @@ public class Menu_Canvas extends View {
                 canvas.restore();
                 brush.setColor(Color.BLACK);
                 //кнопка назад
-                backButton();
+                backButton(canvas);
             }
 
         }
 
 
 
-    //==========Отрисовка кнопок============
-        brush.setTextSize(44);
-        for (MenuButton button : buttons) {
-            canvas.drawBitmap(button.bitmap, (float)button.x, (float)button.y, brush);
-            canvas.drawText(button.buttonText, (float)button.x + (float)Cash.menu_button.getWidth()/2-brush.measureText(button.buttonText)/2, (float)(button.y) + (float)Cash.menu_button.getHeight()/2 + 11, brush);
-        }
+
         canvas.restore();
     }
     @Override
@@ -238,12 +267,12 @@ public class Menu_Canvas extends View {
         }
         return true;
     }
-    protected void backButton(){
+    protected void backButton(Canvas canvas){
         brush.setTextSize(44);
-        buttons.add(new MenuButton(this, middle_button_X, Info.screen_height-Cash.menu_button.getHeight()*2, "To menu", () -> {
+        drawButton(new MenuButton(this, middle_button_X, Info.screen_height-Cash.menu_button.getHeight()*2, "To menu", () -> {
             scroll_now=null;
             state=States.menu;
-        }));
+        }), canvas);
     }
     protected int getMiddleXText(String txt){
         return (int)(Info.screen_wight/2-brush.measureText(txt)/2);
@@ -251,8 +280,16 @@ public class Menu_Canvas extends View {
 
     protected void drawSetting(int y, Canvas canvas, String txt, String txtBut, Runnable action){
         canvas.drawText(txt, getMiddleXText(txt), y, brush);
-        buttons.add(new MenuButton(this, middle_button_X, y + 20,
+        drawButton(new MenuButton(this, middle_button_X, y + 20,
                 txtBut,
-                action));
+                action), canvas);
+    }
+
+    //==========Отрисовщик кнопок============
+    void drawButton(MenuButton button, Canvas canvas){
+    brush.setTextSize(44);
+    buttons.add(button);
+    canvas.drawBitmap(button.bitmap, (float)button.x, (float)button.y, brush);
+    canvas.drawText(button.buttonText, (float)button.x + (float)Cash.menu_button.getWidth()/2-brush.measureText(button.buttonText)/2, (float)(button.y) + (float)Cash.menu_button.getHeight()/2 + 11, brush);
     }
 }
