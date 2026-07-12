@@ -19,13 +19,11 @@ Comic Relief by Jeff Davis (SIL OFL 1.1)
 ## License
 MIT
 ## Screenshots:
-<img width="720" height="1552" alt="9" src="https://github.com/user-attachments/assets/ab514ef6-9dc9-461a-b22b-91d3b09d65ae" />
-<img width="720" height="1553" alt="8" src="https://github.com/user-attachments/assets/37f2aba6-2fb2-4cc8-9aea-d7eac0c09aee" />
-<img width="720" height="1550" alt="7" src="https://github.com/user-attachments/assets/b88727aa-5b5b-4f8e-adc7-9818bb78fa4d" />
-<img width="720" height="1548" alt="6" src="https://github.com/user-attachments/assets/32ef722c-a879-4d0f-b918-8a6dfa2e7fc5" />
-<img width="576" height="1239" alt="5" src="https://github.com/user-attachments/assets/93fca570-ae1c-4264-a567-923aa05bfa22" />
-<img width="576" height="1242" alt="4" src="https://github.com/user-attachments/assets/16e5f087-b43d-4223-a955-74101dd8132e" />
-<img width="720" height="1548" alt="3" src="https://github.com/user-attachments/assets/ba2bcb8a-0818-49f3-8a63-e1795eedeec9" />
-<img width="720" height="1550" alt="2" src="https://github.com/user-attachments/assets/528ffe68-615e-4d15-a73c-94184e377bfd" />
-<img width="720" height="1553" alt="1" src="https://github.com/user-attachments/assets/9f7138eb-8f9f-44ed-962d-701349c6c220" />
+<img width="720" height="1552" alt="9" src="https://github.com/user-attachments/assets/490254bb-0575-4dd3-bb62-ceef89356cbb" />
+<img width="720" height="1553" alt="8" src="https://github.com/user-attachments/assets/528c5303-6fb8-4e0a-9fb8-2b0d109cfb04" />
+<img width="720" height="1550" alt="7" src="https://github.com/user-attachments/assets/f44c1db8-c99f-40d2-8501-a939feaddc5e" />
+<img width="720" height="1548" alt="6" src="https://github.com/user-attachments/assets/00a1c93a-7e60-4945-a460-18ae11fc2662" />
+<img width="720" height="1548" alt="3" src="https://github.com/user-attachments/assets/65e3b8a6-0138-4e1a-8274-ac3478df1094" />
+<img width="720" height="1550" alt="2" src="https://github.com/user-attachments/assets/a7ce64ce-fdba-447b-9942-c6268e615b08" />
+<img width="720" height="1553" alt="1" src="https://github.com/user-attachments/assets/cea4e072-637f-4c62-b147-c895e152aeb9" />
 
