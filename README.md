@@ -18,7 +18,7 @@ Comic Relief by Jeff Davis (SIL OFL 1.1)
 
 ## License
 MIT
-## Screenshots:
+# Screenshots:
 <img width="720" height="1553" alt="1" src="https://github.com/user-attachments/assets/cea4e072-637f-4c62-b147-c895e152aeb9" />
 <img width="720" height="1550" alt="2" src="https://github.com/user-attachments/assets/a7ce64ce-fdba-447b-9942-c6268e615b08" />
 <img width="720" height="1552" alt="9" src="https://github.com/user-attachments/assets/490254bb-0575-4dd3-bb62-ceef89356cbb" />
