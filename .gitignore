@@ -17,3 +17,5 @@ local.properties
 *.DJigul
 promocodes/
 git/
+main_key
+*.keystore
