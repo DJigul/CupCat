@@ -13,7 +13,10 @@ import android.view.View;
 
 import java.util.ArrayList;
 
-public class Game_Canvas extends View { // <-- Вот! Наследуйся от View
+public class Game_Canvas extends View {
+
+    //КТО ПИСАЛ ЭТО ГОВНО?!
+    //а, точно...
 
     //Контроль нажатия
     private double touchX;
@@ -99,6 +102,7 @@ public class Game_Canvas extends View { // <-- Вот! Наследуйся от
         if (generalVar.death && event.getAction() == MotionEvent.ACTION_DOWN) {
             if (restart.contains((int)touchX, (int)touchY)) {
                 // Перезапуск игры
+                saveRecord();
                 generalVar.set_all();
                 run = new Runner(this);
                 run.start();
@@ -164,6 +168,12 @@ public class Game_Canvas extends View { // <-- Вот! Наследуйся от
         }
     }
 
+    public void saveRecord(){
+        if(generalVar.score>Info.getBestScore()){
+            Info.setBestScore(generalVar.score);
+            Info.save();
+        }
+    }
 
 //-~~~~~= Для MainActivity =~~~~~~-
     public void stopGame() {
@@ -173,9 +183,6 @@ public class Game_Canvas extends View { // <-- Вот! Наследуйся от
         }
         Spy.write();
         Spy.clsDatabase();
-        if(generalVar.score>Info.getBestScore()){
-            Info.setBestScore(generalVar.score);
-            Info.save();
-        }
+        saveRecord();
     }
 }
