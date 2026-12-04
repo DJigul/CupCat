@@ -53,22 +53,13 @@ public class Runner {
     private void updateGame() {
         if(!generalVar.pause) {//пока игра не на паузе
 
-            if(generalVar.caffeine>3000){
-                if(!SoundPlayer.isPurring()){
-                    SoundPlayer.startPurring();
-                }
-            }else{
-                if(SoundPlayer.isPurring()){
-                    SoundPlayer.stopPurring();
-                }
-            }
+
 
             if(MusicPlayer.isQuiet() && MusicPlayer.enabled())MusicPlayer.setMusic(MusicPlayer.game_music);
             if(tick%44==0)generalVar.time++;
 
             if (generalVar.lives <= 0) {//если кот "умирает" от чашки - ВАЖНО - на смерть от недостатка коффеина не работает
                 if(MusicPlayer.enabled())MusicPlayer.setMusic(MusicPlayer.dead_music);
-                SoundPlayer.stopPurring();
                 generalVar.death = true;
                 SoundPlayer.play(SoundPlayer.catMeow);
             }
@@ -127,9 +118,6 @@ public class Runner {
             cups.removeIf(cup -> cup.dead);
 
 
-        }
-        else{
-            SoundPlayer.stopPurring();//останавливаем отдельно тк звуки не останавилваются ванильно
         }
     }
 
