@@ -53,6 +53,10 @@ public class Cups extends drawObj {
     //----------Изменение позиции и взаимодействие-----------
     @Override
     public void update(){
+        for (int i = 0; i < (Info.winter?2:1); i++) {
+            particleManager.addParticles(x+(bitmap.getWidth()*Math.random()),y+(bitmap.getHeight()*Math.random()), Cash.steam, 1, 0, -1, (byte)(Info.winter?10:20));
+        }
+
         y+=generalVar.cups_speed;
         if(angle<0) angle--;
         else angle++;

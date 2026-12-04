@@ -11,6 +11,7 @@ public class Runner {
     public Cat cat;//паблики потому что чз runner классы ищут другие классы
     public Skin skin;
     public Floor floor;
+    public SnowManager snowManager;
     public ParticleManager particles_Man;
     public ArrayList<Cups> cups = new ArrayList<>();
     public ArrayList<Puddle> puddles = new ArrayList<>();
@@ -34,12 +35,10 @@ public class Runner {
         gameLoop = new Runnable() {
             @Override
             public void run() {
-                if(generalVar.death){//если игрок проиграл то останавливаем цикл
-                    stop();
-                    return;
+                if(!generalVar.death) {//если игрок проиграл то останавливаем цикл
+                    canvas.clsObj();//очистка старых рисующихся объектов (те кому надо рисоваться добавяться в список)
+                    updateGame();
                 }
-                canvas.clsObj();//очистка старых рисующихся объектов (те кому надо рисоваться добавяться в список)
-                updateGame();
                 canvas.invalidate();
                 handler.postDelayed(this, 1000 / Info.fps);
             }

@@ -12,9 +12,6 @@ public class drawObj {
     public Game_Canvas canvas;
     public Menu_Canvas menu_canvas;
 
-    public drawObj getObj(){
-           return this;
-    }
 
     public void update(){
     }

@@ -84,6 +84,8 @@ public class Game_Canvas extends View {
         if(generalVar.death){
             draw_dead(canvas);
         }
+
+        SnowManager.update_and_draw(canvas, brush);
         canvas.restore();
     }
 
@@ -101,8 +103,8 @@ public class Game_Canvas extends View {
         }
         if (generalVar.death && event.getAction() == MotionEvent.ACTION_DOWN) {
             if (restart.contains((int)touchX, (int)touchY)) {
-                // Перезапуск игры
                 saveRecord();
+                if (run != null) run.stop();
                 generalVar.set_all();
                 run = new Runner(this);
                 run.start();

@@ -10,7 +10,7 @@ public class DrawAchievement {
     public void draw(int x, int y, Achievement achievement, Canvas canvas){
         paint.setColor(Color.BLACK);
         canvas.drawRect(x-5, y-5, x+wight+5, y+200+5, paint);
-        paint.setColor(Color.rgb(219, 174, 125));
+        paint.setColor(Info.secondColor);
         canvas.drawRect(x, y, x+wight, y+200, paint);
         paint.setColor(Color.rgb(80, 50, 30));
         paint.setTypeface(Info.comicFont);

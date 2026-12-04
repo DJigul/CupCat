@@ -53,8 +53,8 @@ public class Menu_Canvas extends View {
     //---------------Запуск------------------------
     public Menu_Canvas(Context context) {//остальная часть запуска находиться в onSizeChanged
         super(context);
-        Cash.loadBitmap(getResources());//загрузка в кэш
-        Info.initSave(getContext());
+        Info.initSave(getContext());//(самый первый)
+        //Cash.loadBitmap(getResources()) - уходит в Info.init
         MusicPlayer.init(getContext());
         SoundPlayer.init(getContext());
         Cups.initCups();//персональная загрузка чашек в кеш
@@ -238,8 +238,9 @@ public class Menu_Canvas extends View {
 
         }
 
-
-
+        //всегда последний(((
+        //(как мне его жаль)
+        SnowManager.update_and_draw(canvas, brush);
 
         canvas.restore();
     }

@@ -23,7 +23,7 @@ public class CaffeineBar{//полоска "бодрости"
         }
     }
     public void drawBar(Canvas canvas){
-        paint.setColor(Color.rgb(245, 165, 122));
+        paint.setColor(Info.secondColor);
         canvas.drawRect(new Rect(50, 50, Info.screen_wight-50, 150),paint);
         double percent = (double) generalVar.caffeine / Info.bar_max_caffeine;
         if(percent>1)percent=1;

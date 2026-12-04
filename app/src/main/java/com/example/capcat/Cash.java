@@ -40,7 +40,10 @@ public class Cash {//занимается тем что не даёт телеф
             dipper_skin,
             cap_skin,
             rumi_skin,
-            s_chara_skin;
+            s_chara_skin,
+            snow,
+            steam,
+            tree_skin;
 
     //----------Забор картинки в кэш-------------
     public static void loadBitmap(Resources res) {
@@ -92,10 +95,10 @@ public class Cash {//занимается тем что не даёт телеф
         Bitmap original_exp2 = BitmapFactory.decodeResource(res, R.drawable.explosion_frame2);
         explosion2 = Bitmap.createScaledBitmap(original_exp2, (int)(32*image_multiplier), (int)(32*image_multiplier), false);
 
-        Bitmap original_menu_button = BitmapFactory.decodeResource(res, R.drawable.menu_button);
+        Bitmap original_menu_button = BitmapFactory.decodeResource(res, Info.winter?R.drawable.menu_button_winter:R.drawable.menu_button);
         menu_button = Bitmap.createScaledBitmap(original_menu_button, (int)(32*image_multiplier), (int)(12*image_multiplier), false);
 
-        Bitmap original_logo = BitmapFactory.decodeResource(res, R.drawable.logo);
+        Bitmap original_logo = BitmapFactory.decodeResource(res, Info.winter?R.drawable.logo_winter:R.drawable.logo);
         logo = Bitmap.createScaledBitmap(original_logo, Info.screen_wight, Info.screen_wight, false);
 
         Bitmap original_heart = BitmapFactory.decodeResource(res, R.drawable.heart);
@@ -146,5 +149,15 @@ public class Cash {//занимается тем что не даёт телеф
 
         Bitmap original_chara = BitmapFactory.decodeResource(res, R.drawable.storyshift_chara_skin);
         s_chara_skin = Bitmap.createScaledBitmap(original_chara, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
+
+        Bitmap original_tree = BitmapFactory.decodeResource(res, R.drawable.tree);
+        tree_skin = Bitmap.createScaledBitmap(original_tree, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
+
+        Bitmap original_snow = BitmapFactory.decodeResource(res, R.drawable.snow);
+        snow = Bitmap.createScaledBitmap(original_snow, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
+
+        Bitmap original_steam = BitmapFactory.decodeResource(res, R.drawable.steam);
+        steam = Bitmap.createScaledBitmap(original_steam, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
+
     }
 }

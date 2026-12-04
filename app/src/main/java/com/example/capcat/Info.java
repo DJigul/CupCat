@@ -4,7 +4,11 @@ import static com.example.capcat.Event.EventType;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
+import android.graphics.Color;
 import android.graphics.Typeface;
+import android.icu.util.Calendar;
+import android.util.Log;
 
 import java.io.BufferedReader;
 import java.io.InputStream;
@@ -20,8 +24,7 @@ public class Info {
     public static Typeface comicFont;//шрифт
     public static float scale_x;//ему отдаст MainActivity
     public static float scale_y;//ему отдаст MainActivity
-
-
+    public static boolean winter= false;
 
     //---------------ФИКСИРОВАНЫЕ ПЕРЕМЕННЫЕ----------------
 
@@ -45,7 +48,9 @@ public class Info {
     public static final byte max_cups_speed = 45;
     public static final byte explosion_puddle_speed = 7;
     public static final int bar_max_caffeine = 3000;
-    public static int mainColor = android.graphics.Color.argb(255, 240, 197, 155);//бежевый цвет - цвет кофе и цвет игры (использовался на коте тк ограниченная палитра)
+    public static int mainColor = Color.argb(255, 240, 197, 155);//бежевый цвет - цвет кофе и цвет игры (использовался на коте тк ограниченная палитра)
+    public static int secondColor = Color.argb(200,219, 174, 125);//ачивки и бар кофеина
+
     public static byte menuBackgroundCooldown = 11;
 
     //сохранения в файл
@@ -72,6 +77,24 @@ public class Info {
      */
 
     public static void initSave(Context context) {//null вместо чашки - любая чашка
+
+    //==============================
+    //   Определение времени года
+    //==============================
+        //я надеюсь ты будешь работать
+        int month = Calendar.getInstance().get(Calendar.getInstance().MONTH);
+        winter = month == Calendar.DECEMBER ||
+                month == Calendar.JANUARY ||
+                month == Calendar.FEBRUARY;
+        //winter=false;
+        mainColor=winter?
+                Color.rgb(
+                214, 250, 255):
+                Color.rgb(
+                        240, 197, 155);
+        secondColor=winter?
+                Color.rgb(125, 171, 227):
+                Color.rgb(219, 174, 125);
 /*
         ====================
          *Добавление ачивок
@@ -148,9 +171,15 @@ public class Info {
         for (Achievement achievement:achievements){
             achievement.progress=prefs.getInt(achievement.name, 0);
         }
-//----------------------------------------------------------------
+
+
+
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+//===================================================================
+        Cash.loadBitmap(context.getResources());//оч важная строка
+//-------------------------------------------------------------------
                 //-=-=--Добавление Скинов--=-=-
-//================================================================
+//===================================================================
 
         skins.add(new skinObj("angel_skin", -13*8, 12*8, Cash.angel_skin));
         skins.add(new skinObj("wounded_skin", -2*8, 0, Cash.wounded_skin));
@@ -164,6 +193,7 @@ public class Info {
         skins.add(new skinObj("cap_skin", 8*8, -5*8, Cash.cap_skin));
         skins.add(new skinObj("rumi_skin", 2*8, -3*8, Cash.rumi_skin));
         skins.add(new skinObj("storyshift_chara_skin", 0, -2*8, Cash.s_chara_skin));
+        skins.add(new skinObj("tree_skin", -9*8, -7*8, Cash.tree_skin));
         if(!string_skin.equals("null")){
             current_skin=find_skin(string_skin);
         }

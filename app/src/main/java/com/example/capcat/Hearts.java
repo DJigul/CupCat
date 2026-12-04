@@ -14,7 +14,7 @@ public class Hearts {
                 canvas.drawBitmap(Cash.heart, 100 + (i * 100), 170, new Paint());
             }
         }else{
-            canvas.drawBitmap(Cash.broken_heart, 100-(3*8), 170, new Paint());
+            canvas.drawBitmap(Cash.broken_heart, 100-8, 170, new Paint());
         }
     }
 
