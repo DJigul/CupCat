@@ -43,10 +43,14 @@ public class Cash {//занимается тем что не даёт телеф
             s_chara_skin,
             snow,
             steam,
-            tree_skin;
+            tree_skin,
+            snowman_skin,
+            santa_skin;
+    static boolean isLoaded = false;
 
     //----------Забор картинки в кэш-------------
     public static void loadBitmap(Resources res) {
+        if(isLoaded)return;
         Bitmap original_expresso = BitmapFactory.decodeResource(res, R.drawable.expresso);
         expresso = Bitmap.createScaledBitmap(original_expresso, (int)(16 * image_multiplier), (int)(10 * image_multiplier), false);
 
@@ -153,11 +157,17 @@ public class Cash {//занимается тем что не даёт телеф
         Bitmap original_tree = BitmapFactory.decodeResource(res, R.drawable.tree);
         tree_skin = Bitmap.createScaledBitmap(original_tree, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
 
+        Bitmap original_snowman = BitmapFactory.decodeResource(res, R.drawable.snowman_skin);
+        snowman_skin = Bitmap.createScaledBitmap(original_snowman, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
+
+        Bitmap original_santa = BitmapFactory.decodeResource(res, R.drawable.santa_skin);
+        santa_skin = Bitmap.createScaledBitmap(original_santa, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
+
         Bitmap original_snow = BitmapFactory.decodeResource(res, R.drawable.snow);
         snow = Bitmap.createScaledBitmap(original_snow, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
 
         Bitmap original_steam = BitmapFactory.decodeResource(res, R.drawable.steam);
         steam = Bitmap.createScaledBitmap(original_steam, (int)(64*image_multiplier), (int)(64*image_multiplier), false);
-
+        isLoaded=true;
     }
 }

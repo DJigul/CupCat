@@ -10,6 +10,7 @@ package com.example.capcat;
 import static android.view.MotionEvent.ACTION_MOVE;
 
 
+import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -26,7 +27,7 @@ import android.widget.Toast;
 import java.util.ArrayList;
 
 public class Menu_Canvas extends View {
-    public enum States { menu, settings, info, achievements}//состояния меню
+    public enum States { menu, settings, info, achievements, skins}//состояния меню
     public States state = States.menu;//одно состояние меню
     protected double touchX;
     protected double touchY;
@@ -81,6 +82,7 @@ public class Menu_Canvas extends View {
 
 
     //--------------Отрисовка списка-----------------
+    @SuppressLint("DrawAllocation")
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
@@ -123,13 +125,59 @@ public class Menu_Canvas extends View {
             case menu -> {
                 M_Background_Manager.addObj();
                 canvas.drawBitmap(Cash.logo, 0,0, brush);
-                int but_y = Cash.logo.getHeight()+100;//лого рисуется на 0 поэтому мы просто отсупаем место он его высоты и всё
-                drawButton(new MenuButton(this, middle_button_X, but_y, "play",() -> {((MainActivity) getContext()).setGame();}),canvas);
-                drawButton(new MenuButton(this, middle_button_X, but_y+150, "settings", () -> {state = States.settings;}),canvas);
-                drawButton(new MenuButton(this, middle_button_X, but_y+300, "info", () -> {state = States.info;}),canvas);
+                int but_y = Cash.logo.getHeight()+50;//лого рисуется на 0 поэтому мы просто отсупаем место он его высоты и всё
+
+                drawButton(new MenuButton(this, middle_button_X, but_y, "play",() -> ((MainActivity) getContext()).setGame()),canvas);
+                drawButton(new MenuButton(this, middle_button_X, but_y+150, "settings", () -> state = States.settings),canvas);
+                drawButton(new MenuButton(this, middle_button_X, but_y+300, "info", () -> state = States.info),canvas);
                 drawButton(new MenuButton(this, middle_button_X, but_y+450, "achv", () -> state=States.achievements),canvas);
+                drawButton(new MenuButton(this, middle_button_X, but_y+600, "skins", () -> state=States.skins),canvas);
+
+
                 brush.setTextSize(44);
                 canvas.drawText("Best - " + Info.getBestScore() + " (" +Info.difficulty + ")", getMiddleXText("Best - " + Info.getBestScore() + " ("+Info.difficulty + ")"),Info.screen_height-44, brush);
+            }
+            case skins -> {
+                //какой говнокодер писал Canvas-ы... или я это уже говорил..?
+                brush.setTextSize(72);
+                canvas.drawText("Skins", getMiddleXText("Skins"), 88, brush);
+
+                canvas.save();
+                int scroll_y=100;
+                int scrHeig = 1400;
+                if(scroll_now==null)scroll_now=new ScrollPanel(
+                        0, scroll_y, Info.screen_wight, scrHeig
+                );
+                canvas.clipRect(scroll_now.getRect());
+
+                int y=40;
+                for (skinObj skin:Info.skins){
+                    int skinY=y+scroll_y+scroll_now.offset;//я прям как ИИшка 300 переменных делаю (скатился)
+                    canvas.drawBitmap(skin.isUnlock?Cash.cat_very_happy:Cash.cat_sleepy, 20, skinY, brush);
+                    if (skin.bitmap != null) canvas.drawBitmap(skin.bitmap, 20+skin.offset_x, skinY+skin.offset_y, brush);
+
+                    drawButton(new MenuButton(this, 20, skinY + Cash.cat.getHeight() + 10,
+                            !skin.isUnlock ? "Locked" : (Info.current_skin == skin ? "Equipped" : "Select"),
+                            () -> {
+                                if (skin.isUnlock) {
+                                    Info.current_skin = skin;
+                                    Info.string_skin = skin.official_name;
+                                    Info.save();
+                                }
+                            }), canvas);
+
+                    brush.setTextSize(50);
+                    canvas.drawText(skin.name, Info.screen_wight-brush.measureText(skin.name)-40, skinY, brush);
+                    brush.setTextSize(20);
+                    canvas.drawText(skin.howUnlock, Info.screen_wight-brush.measureText(skin.howUnlock)-10, skinY+60, brush);
+
+
+                    y+=Cash.cat.getHeight()+200;
+                }
+
+                scroll_now.max_scroll=y-scrHeig;
+                canvas.restore();
+                backButton(canvas);
             }
             case settings -> {
                 brush.setTextSize(72);
@@ -200,12 +248,6 @@ public class Menu_Canvas extends View {
                 int scroll_height = 1300;
                 if(scroll_now==null)scroll_now=new ScrollPanel(0, y-60, Info.screen_wight, scroll_height);
                 canvas.clipRect(scroll_now.getRect());
-                brush.setTextSize(33);
-                canvas.drawText("Skins are unlocked with a promo code", getMiddleXText("Skins are unlocked with a promo code"), y+scroll_now.offset, brush);
-                y+=(int)(brush.getTextSize());
-                brush.setTextSize(25);
-                canvas.drawText("Look for promo codes in the telegram channel", getMiddleXText("Look for promo codes in the telegram channel"), y+scroll_now.offset, brush);
-                y+=(int)(brush.getTextSize())*4;
                 brush.setTextSize(60);
                 canvas.drawText("List of Cups:", getMiddleXText("List of Cups:"), y+scroll_now.offset, brush);
                 y+=(int)(brush.getTextSize());

@@ -9,7 +9,6 @@ public class Runner {
 
     private Game_Canvas canvas;
     public Cat cat;//паблики потому что чз runner классы ищут другие классы
-    public Skin skin;
     public Floor floor;
     public SnowManager snowManager;
     public ParticleManager particles_Man;
@@ -27,7 +26,6 @@ public class Runner {
         this.cat = new Cat(canvas);
         this.floor = new Floor(canvas);
         this.particles_Man = new ParticleManager(canvas);
-        if(Info.current_skin!=null)this.skin=new Skin(cat, canvas);
     }
     //игровой цикл
     public void start() {
@@ -79,7 +77,7 @@ public class Runner {
 
             //обновление
             cat.update();
-            if(Info.current_skin!=null)skin.update();
+            if(Info.current_skin!=null)Info.current_skin.update(cat,canvas);
             floor.update();
             particles_Man.update();
             canvas.bar_draw.update();
@@ -116,6 +114,7 @@ public class Runner {
 
             explosions.removeIf(explosion -> explosion.dead);
             cups.removeIf(cup -> cup.dead);
+            puddles.removeIf(puddle -> puddle.dead);
 
 
         }

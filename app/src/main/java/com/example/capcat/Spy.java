@@ -19,11 +19,20 @@ public class Spy {
                     if (event.type == achievement.eventType && (achievement.cup == null || event.cup == achievement.cup) && achievement.additional_condition.getAsBoolean()) {
                         if (achievement.progress < achievement.target_progress)
                             achievement.progress++;
+                        else uncockAllSkins(achievement);
                     }
                 }
+            }else{
+                //на всякий
+                uncockAllSkins(achievement);
             }
         }
         Info.save();
+    }
+    public static void uncockAllSkins(Achievement achievement){
+        for(skinObj skin:achievement.skinObjs){
+            skin.isUnlock=true;
+        }
     }
 
     public static void clsDatabase(){

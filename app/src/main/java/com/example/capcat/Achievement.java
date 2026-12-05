@@ -1,6 +1,7 @@
 package com.example.capcat;
 
 
+import java.util.ArrayList;
 import java.util.function.BooleanSupplier;
 
 //мой шедевр
@@ -59,5 +60,9 @@ public class Achievement {
         this.eventType=eventType;
         this.additional_condition=additional_condition;
         this.inOneGame=inOneGame;
+    }
+    ArrayList<skinObj> skinObjs = new ArrayList<>();
+    public void connect(skinObj skin){
+        skinObjs.add(skin);
     }
 }
