@@ -25,6 +25,8 @@ import android.view.View;
 import android.widget.Toast;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class Menu_Canvas extends View {
     public enum States { menu, settings, info, achievements, skins}//состояния меню
@@ -50,23 +52,37 @@ public class Menu_Canvas extends View {
 //кнопки
     public ArrayList<MenuButton> buttons = new ArrayList<>();
 
+    List<Runnable> initSteps = Arrays.asList(
+            //порядок расставлен так чтобы по возомжности сначала шли более лёгкие а потом более тяжёлые операции
+            //но из за Info это не всегда возможно
+            () -> Info.comicFont = Typeface.createFromAsset(getContext().getAssets(), "fonts/ComicRelief-Regular.ttf"),
+            () -> {
+                brush.setTextSize(44);
+                brush.setTypeface(Info.comicFont);
+                M_Background_Manager = new MenuBackgroundManager();
+            },
+            () -> SoundPlayer.init(getContext()),
+            () -> Info.initSave(getContext()),
+            () -> MusicPlayer.init(getContext()),
+            () -> Cups.initCups(),
+            () -> middle_button_X = Info.screen_wight / 2 - Cash.menu_button.getWidth() / 2
+
+    );
+
+    void init(){
+        byte per_step = (byte)(100/initSteps.size());
+        for(Runnable step:initSteps){
+            step.run();
+            Info.percentsLoading += per_step;
+        }
+        Info.percentsLoading=100;
+    }
+
+
 
     //---------------Запуск------------------------
     public Menu_Canvas(Context context) {//остальная часть запуска находиться в onSizeChanged
         super(context);
-        Info.initSave(getContext());//(самый первый)
-        //Cash.loadBitmap(getResources()) - уходит в Info.init
-        MusicPlayer.init(getContext());
-        SoundPlayer.init(getContext());
-        Cups.initCups();//персональная загрузка чашек в кеш
-
-        middle_button_X = Info.screen_wight / 2 - Cash.menu_button.getWidth() / 2;
-
-        Info.comicFont = Typeface.createFromAsset(getContext().getAssets(), "fonts/ComicRelief-Regular.ttf");
-        brush.setTextSize(44);
-        brush.setTypeface(Info.comicFont);
-        M_Background_Manager=new MenuBackgroundManager();
-
         menuHandler = new Handler(Looper.getMainLooper());
         menuLoop = new Runnable() {
             @Override

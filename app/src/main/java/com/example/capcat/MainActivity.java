@@ -25,7 +25,11 @@ public class MainActivity extends AppCompatActivity {
         container = new FrameLayout(this);
         setContentView(container);
         menu = new Menu_Canvas(this);
-        setMenu();  // сразу показываем меню
+        new Thread(() -> {
+            menu.init();
+            runOnUiThread(this::setMenu);
+        }).start();
+        container.addView(new LoaderCanvas(this));
     }
 
     public void setMenu() {

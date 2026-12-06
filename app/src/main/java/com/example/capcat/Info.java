@@ -25,6 +25,8 @@ public class Info {
     public static float scale_x;//ему отдаст MainActivity
     public static float scale_y;//ему отдаст MainActivity
     public static boolean winter= false;
+    public static byte percentsLoading = 0;
+
 
     //---------------ФИКСИРОВАНЫЕ ПЕРЕМЕННЫЕ----------------
 

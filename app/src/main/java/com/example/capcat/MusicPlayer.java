@@ -12,11 +12,11 @@ public class MusicPlayer {
 
     private static MediaPlayer current;
     public static void init(Context context){
-        menu_music = MediaPlayer.create(context, R.raw.java);
+        menu_music = MediaPlayer.create(context, Info.winter?R.raw.java_winter:R.raw.java);
         menu_music.setLooping(true);
-        game_music = MediaPlayer.create(context, R.raw.game_music);
+        game_music = MediaPlayer.create(context, Info.winter?R.raw.winter_game_melody:R.raw.game_music);
         game_music.setLooping(true);
-        dead_music = MediaPlayer.create(context, R.raw.dead_melody);
+        dead_music = MediaPlayer.create(context, Info.winter?R.raw.dead_winter:R.raw.dead_melody);
         dead_music.setLooping(false);
     }
     public static void setMusic(MediaPlayer current_music){
