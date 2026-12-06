@@ -17,9 +17,8 @@ public class Spy {
 
                 for (Event event : events) {
                     if (event.type == achievement.eventType && (achievement.cup == null || event.cup == achievement.cup) && achievement.additional_condition.getAsBoolean()) {
-                        if (achievement.progress < achievement.target_progress)
-                            achievement.progress++;
-                        else uncockAllSkins(achievement);
+                        if (achievement.progress < achievement.target_progress) achievement.progress++;
+                        if (achievement.progress >= achievement.target_progress) uncockAllSkins(achievement);
                     }
                 }
             }else{

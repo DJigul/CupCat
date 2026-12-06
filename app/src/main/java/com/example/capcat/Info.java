@@ -133,7 +133,7 @@ public class Info {
     public static void initSave(Context context) {//null вместо чашки - любая чашка
         //определяем время года
         shamanizeSeason();
-
+        current_skin = null;
         promo_codes.clear();
         skins.clear();
 

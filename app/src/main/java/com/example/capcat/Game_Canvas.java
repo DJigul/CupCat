@@ -105,6 +105,7 @@ public class Game_Canvas extends View {
             if (restart.contains((int)touchX, (int)touchY)) {
                 saveRecord();
                 if (run != null) run.stop();
+                Spy.write(); Spy.clsDatabase();
                 generalVar.set_all();
                 run = new Runner(this);
                 run.start();
