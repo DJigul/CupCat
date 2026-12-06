@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.view.View;
 
 public class LoaderCanvas extends View {
-    //TODO - тряска кота (нерабочие куски кода) а также баг с открытием скина ачивкой (для открытия скина нужно ещё раз выполнить условие ачивки/перезапустить игру)
+    //TODO - тряска кота
     private Paint brush = new Paint();
 
     public LoaderCanvas(Context context) {

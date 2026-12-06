@@ -35,7 +35,7 @@ public Cat(Game_Canvas c) {
 }
 
 //==========Изменение позиции Кота===========
-    float cat_offsetX = 0, cat_offsetY=0;
+    //float cat_offsetX = 0, cat_offsetY=0;
     @Override
     public void update(){
     //позже будут более точные расчёты
@@ -79,8 +79,8 @@ public Cat(Game_Canvas c) {
         }
 
         //кофейная зависимость кота
-        cat_offsetX=generalVar.caffeine/Info.bar_max_caffeine*(int)(1-Math.random());
-        cat_offsetY=generalVar.caffeine/Info.bar_max_caffeine*(int)(1-Math.random());
+        //cat_offsetX=generalVar.caffeine/Info.bar_max_caffeine*(int)(1-Math.random());
+        //cat_offsetY=generalVar.caffeine/Info.bar_max_caffeine*(int)(1-Math.random());
 
         if(is_visible) canvas.addToObj(this);
     }
